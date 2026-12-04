@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>e-Card</title>
+<meta name="apple-mobile-web-app-title" content="e-Card">
+<meta name="application-name" content="e-Card">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#faa91d">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-person" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="12" cy="9.6" r="3.4" fill="currentColor"/>
+    <path d="M5.6 18.4c1.3-2.5 3.7-3.9 6.4-3.9s5.1 1.4 6.4 3.9c-1.7 1.6-3.9 2.5-6.4 2.5s-4.7-.9-6.4-2.5z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24">
+    <rect x="5.2" y="2.6" width="13.6" height="18.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M9.4 2.6v1.2c0 .7.5 1.2 1.2 1.2h2.8c.7 0 1.2-.5 1.2-1.2V2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M8.6 10.2h6.8M8.6 13.4h4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5.07 5.07l1.56 1.56M17.37 17.37l1.56 1.56M5.07 18.93l1.56-1.56M17.37 6.63l1.56-1.56"/>
+    </g>
+  </symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24">
+    <g fill="currentColor">
+      <rect x="2" y="4" width="1.6" height="16"/><rect x="4.6" y="4" width=".8" height="16"/><rect x="6.4" y="4" width="1.6" height="16"/>
+      <rect x="9" y="4" width=".8" height="16"/><rect x="10.6" y="4" width=".8" height="16"/><rect x="12.4" y="4" width="1.6" height="16"/>
+      <rect x="15" y="4" width=".8" height="16"/><rect x="16.6" y="4" width="1.6" height="16"/><rect x="19.2" y="4" width=".8" height="16"/>
+      <rect x="20.8" y="4" width="1.2" height="16"/>
+    </g>
+  </symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/>
+    </g>
+    <g fill="currentColor">
+      <rect x="5.5" y="5.5" width="2" height="2"/><rect x="16.5" y="5.5" width="2" height="2"/><rect x="5.5" y="16.5" width="2" height="2"/>
+      <rect x="14" y="14" width="2.2" height="2.2"/><rect x="18.8" y="14" width="2.2" height="2.2"/><rect x="16.4" y="16.4" width="2.2" height="2.2"/>
+      <rect x="14" y="18.8" width="2.2" height="2.2"/><rect x="18.8" y="18.8" width="2.2" height="2.2"/>
+    </g>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="12" cy="7.7" r="1.15" fill="currentColor"/>
+    <path d="M10.2 10.6h2.3v6.2M10 16.9h4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<div id="app" class="app">
+  <div class="stage" id="stage">
+    <header class="topbar">
+      <div class="pill glass" id="pillLeft">
+        <button class="pbtn" id="btnProfile" aria-label="Conta"><svg><use href="#i-person"/></svg></button>
+        <button class="pbtn" id="btnWallet" aria-label="Adicionar ao Wallet"><svg><use href="#i-wallet"/></svg></button>
+      </div>
+      <h1 class="title">e-Card</h1>
+      <div class="pill glass" id="pillRight">
+        <button class="pbtn" id="btnBright" aria-label="Brilho"><svg><use href="#i-sun"/></svg></button>
+        <button class="pbtn" id="btnCode" aria-label="Alternar código"><svg><use href="#i-barcode" id="codeIcon"/></svg></button>
+      </div>
+    </header>
+
+    <main class="card" id="card">
+      <div class="logo">
+        <img src="assets/usp-logo.svg" alt="USP" draggable="false">
+        <span>Universidade de São Paulo</span>
+      </div>
+      <p class="category" id="pCategory"></p>
+      <div class="photo"><img id="pPhoto" alt="" draggable="false"></div>
+      <p class="name" id="pName"></p>
+      <p class="number" id="pNumber"></p>
+      <p class="unit" id="pUnit"></p>
+      <div class="codes" id="codes">
+        <div class="qrbox" id="qrBox"></div>
+        <div class="barbox" id="barBox"></div>
+      </div>
+      <p class="expiry" id="pExpiry"></p>
+    </main>
+
+    <div class="signin" id="signin" hidden>
+      <img src="assets/usp-logo.svg" alt="USP" draggable="false">
+      <p class="signin-title">e-Card</p>
+      <p class="signin-sub">Sua carteirinha digital da USP</p>
+      <button class="signin-btn glass" id="btnSignin">Entrar</button>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+
+    <div class="pop glass pop-bright" id="popBright" role="dialog" aria-label="Brilho">
+      <span class="caret"></span>
+      <div class="pop-inner">
+        <div class="row">
+          <span class="pop-title">Brilho automático</span>
+          <button class="switch" id="swAuto" role="switch" aria-checked="false"><span class="knob"></span></button>
+        </div>
+        <p class="pop-desc">Aumenta o brilho enquanto sua carteirinha estiver visível.</p>
+        <div class="row row-small">
+          <span>Intensidade</span><span id="intVal">100%</span>
+        </div>
+        <div class="slider" id="slider" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="track"><div class="fill" id="sliderFill"></div></div>
+          <div class="sthumb" id="sliderThumb"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pop glass pop-logout" id="popLogout" role="dialog" aria-label="Conta">
+      <span class="caret"></span>
+      <button class="logout-btn" id="btnLogout">Logout</button>
+    </div>
+
+    <div class="hud glass" id="hud" aria-live="polite">
+      <div class="spinner"></div>
+      <div class="hud-msg">
+        <svg><use href="#i-info"/></svg>
+        <span>O cartão já existe no Wallet</span>
+      </div>
+    </div>
+  </div>
+  <div class="dim" id="dim"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
